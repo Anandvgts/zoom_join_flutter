@@ -1,0 +1,52 @@
+plugins {
+    id "com.android.application"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "org.jetbrains.kotlin.android"
+}
+
+android {
+    namespace "com.gericare.zoom_join"
+    compileSdk flutter.compileSdkVersion
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    defaultConfig {
+        applicationId "com.gericare.zoom_join"
+        minSdk 28
+        targetSdk flutter.targetSdkVersion
+        multiDexEnabled true
+        versionCode flutter.versionCode
+        versionName flutter.versionName
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "us.zoom.videosdk:zoomvideosdk-core:1.14.0"
+    implementation "us.zoom.videosdk:zoomvideosdk-videoeffects:1.14.0"
+    implementation "us.zoom.videosdk:zoomvideosdk-annotation:1.14.0"
+}
